@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Syntech Match — знайдіть своє рішення</title>
+  <meta name="description" content="Інтерактивний B2B-підбір рішень Syntech">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><a class="brand" href="#" aria-label="Syntech Match"><span class="brand-mark">S</span><span>SYNTECH <i>match</i></span></a><span class="step" id="step">01 / 02</span></header>
+    <section class="intro" id="intro">
+      <p class="eyebrow">B2B solution finder</p>
+      <h1>Знайдемо рішення,<br><em>яке рухає бізнес.</em></h1>
+      <p class="lead">Дев’ять точних ситуацій із вашої операційної реальності — і ми покажемо Syntech match для вашої команди.</p>
+      <form id="briefForm" class="brief-form">
+        <label>Назва компанії<input id="company" type="text" placeholder="Наприклад, Nova Group" maxlength="60" required></label>
+        <label>Ваша галузь<input id="industry" type="text" placeholder="Наприклад, виробництво" maxlength="60" required></label>
+        <label>Що зараз болить найбільше?<textarea id="pain" rows="2" placeholder="Коротко опишіть ситуацію" maxlength="180" required></textarea></label>
+        <button class="start" type="submit">Почати match <span>→</span></button>
+      </form>
+      <p class="hint">Без реєстрації · 3 хвилини · персональна рекомендація</p>
+    </section>
+    <section class="game hidden" id="game" aria-live="polite">
+      <div class="progress"><span id="progressFill"></span></div>
+      <p class="card-index" id="cardIndex">Картка 1 з 4</p>
+      <div class="card-area" id="cardArea"><article class="swipe-card" id="swipeCard"><span class="badge" id="badge">WORKFLOW</span><div class="card-visual" id="visual"></div><h2 id="question"></h2><p id="details"></p><span class="choice yes">ЦЕ ПРО НАС</span><span class="choice no">ВСЕ ОК</span></article></div>
+      <div class="controls"><button class="round no-button" id="noButton" aria-label="Ні">×</button><p><b>←</b> Ні <span>або</span> Так <b>→</b></p><button class="round yes-button" id="yesButton" aria-label="Так">♥</button></div>
+      <p class="swipe-help">Свайпніть картку або оберіть відповідь</p>
+    </section>
+    <section class="result hidden" id="result">
+      <p class="eyebrow">Ваш Syntech match</p>
+      <p class="score"><span id="score">97</span>% <small>Match</small></p>
+      <h1 id="resultTitle">Для вашої команди —<br><em>ідеальна пара.</em></h1>
+      <p class="result-copy" id="resultCopy"></p>
+      <div class="solutions" id="solutions"></div>
+      <a class="demo" href="https://syntech.digital/book-consultation" target="_blank" rel="noopener">🚀 Request Demo <span>→</span></a>
+      <button class="restart" id="restart">Пройти ще раз</button>
+    </section>
+  </main>
+  <footer>Syntech Digital · Smart tools for better business</footer>
+  <script src="app.js"></script>
+</body>
+</html>
