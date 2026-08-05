@@ -22,13 +22,7 @@ function sendWebhook(){
     formType:'consultation',
     tracking:{submitted_from:'https://syntech.digital/ua',submitted_at:new Date().toISOString()}
   };
-  console.log('[webhook] sending',payload);
-  fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true})
-    .then(async res=>{
-      if(res.ok) console.log('[webhook] success',res.status,payload);
-      else console.error('[webhook] failed',res.status,await res.text());
-    })
-    .catch(err=>console.error('[webhook] error',err));
+  fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{});
 }
 $('briefForm').addEventListener('submit',e=>{e.preventDefault();sendWebhook();$('intro').classList.add('hidden');$('game').classList.remove('hidden');$('step').textContent='02 / 02';renderCard()});
 function renderCard(){const c=cards[index];$('cardIndex').textContent=`Картка ${index+1} з ${cards.length}`;$('progressFill').style.width=`${index/cards.length*100}%`;$('badge').textContent=c.tag;$('question').textContent=c.q;$('details').textContent=c.d;card.style.cssText='';}
