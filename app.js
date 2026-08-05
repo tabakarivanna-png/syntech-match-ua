@@ -12,7 +12,25 @@ const cards=[
 ];
 let index=0,yes=[],dragStart=0,dragX=0;
 const $=id=>document.getElementById(id),card=$('swipeCard');
-$('briefForm').addEventListener('submit',e=>{e.preventDefault();$('intro').classList.add('hidden');$('game').classList.remove('hidden');$('step').textContent='02 / 02';renderCard()});
+const WEBHOOK_URL='https://webhooks.creatio.com/webhooks/d61cb27f-d526-40df-97d0-c189724c8cae';
+function sendWebhook(){
+  const payload={
+    name:$('name').value.trim(),
+    company:$('company').value.trim(),
+    phone:$('phone').value.trim(),
+    email:$('email').value.trim(),
+    formType:'consultation',
+    tracking:{submitted_from:'https://syntech.digital/ua',submitted_at:new Date().toISOString()}
+  };
+  console.log('[webhook] sending',payload);
+  fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true})
+    .then(async res=>{
+      if(res.ok) console.log('[webhook] success',res.status,payload);
+      else console.error('[webhook] failed',res.status,await res.text());
+    })
+    .catch(err=>console.error('[webhook] error',err));
+}
+$('briefForm').addEventListener('submit',e=>{e.preventDefault();sendWebhook();$('intro').classList.add('hidden');$('game').classList.remove('hidden');$('step').textContent='02 / 02';renderCard()});
 function renderCard(){const c=cards[index];$('cardIndex').textContent=`Картка ${index+1} з ${cards.length}`;$('progressFill').style.width=`${index/cards.length*100}%`;$('badge').textContent=c.tag;$('question').textContent=c.q;$('details').textContent=c.d;card.style.cssText='';}
 function vote(isYes){const c=cards[index];if(isYes)yes.push(c);card.style.transform=`translateX(${isYes?700:-700}px) rotate(${isYes?18:-18}deg)`;card.style.opacity=0;setTimeout(()=>{index++;if(index===cards.length)showResult();else renderCard()},260)}
 function showResult(){ $('game').classList.add('hidden');$('result').classList.remove('hidden');$('step').textContent='MATCH';$('score').textContent=Math.min(99,95+yes.length);const company=$('company').value.trim();const industry=$('industry').value.trim();const pain=$('pain').value.toLowerCase();const priority=['pms','kanban','gantt','manufacturing'];const votes=Object.fromEntries(priority.map(key=>[key,0]));yes.forEach(c=>{votes[c.key]++;if(c.also)votes[c.also]++});const keywords=[['вироб','manufacturing'],['цех','manufacturing'],['сировин','manufacturing'],['продаж','kanban'],['лід','kanban'],['воронк','kanban'],['дедлайн','gantt'],['термін','gantt'],['проєкт','pms'],['команд','pms'],['завантаж','pms']];keywords.forEach(([word,key])=>{if(pain.includes(word))votes[key]+=2});const selected=priority.sort((a,b)=>votes[b]-votes[a]).slice(0,2);$('resultTitle').innerHTML=`Для ${escapeHtml(company)} —<br><em>ідеальний match.</em>`;$('resultCopy').textContent=`На основі відповідей і контексту «${industry}» ми підібрали рішення, яке зробить ключові процеси вашої команди прозорішими та керованими.`;$('solutions').innerHTML=selected.map((key,n)=>solutionHtml(products[key],n)).join('');}

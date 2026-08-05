@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=logo-20260802">
+  <link rel="stylesheet" href="styles.css?v=cards-20260805">
 </head>
 <body>
   <main class="shell">
@@ -18,6 +18,9 @@
       <h1>Знайдемо рішення,<br><em>яке рухає бізнес.</em></h1>
       <p class="lead">Дев’ять точних ситуацій із вашої операційної реальності — і ми покажемо Syntech match для вашої команди.</p>
       <form id="briefForm" class="brief-form">
+        <label>Ваше ім’я<input id="name" type="text" placeholder="Наприклад, Олена Коваленко" maxlength="80" required></label>
+        <label>Телефон<input id="phone" type="tel" placeholder="+380..." maxlength="40" required></label>
+        <label>Email<input id="email" type="email" placeholder="name@company.com" maxlength="120" required></label>
         <label>Назва компанії<input id="company" type="text" placeholder="Наприклад, Nova Group" maxlength="60" required></label>
         <label>Ваша галузь<input id="industry" type="text" placeholder="Наприклад, виробництво" maxlength="60" required></label>
         <label>Що зараз болить найбільше?<textarea id="pain" rows="2" placeholder="Коротко опишіть ситуацію" maxlength="180" required></textarea></label>
