@@ -19,8 +19,9 @@ function sendWebhook(){
     company:$('company').value.trim(),
     phone:$('phone').value.trim(),
     email:$('email').value.trim(),
-    formType:'consultation',
-    tracking:{submitted_from:'https://syntech.digital/ua',submitted_at:new Date().toISOString()}
+    formType:'syntechmatch',
+    comment:$('pain').value.trim(),
+    tracking:{submitted_from:document.referrer||window.location.href,submitted_at:new Date().toISOString()}
   };
   fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{});
 }
